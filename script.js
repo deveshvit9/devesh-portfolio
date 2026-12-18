@@ -1,32 +1,96 @@
 (() => {
   "use strict";
 
-  const PIPELINE_STAGES = {
-    ingest: {
-      tag: "INGESTION LAYER",
-      tools: "Pub/Sub · Cloud Storage · Python",
-      text: "Delivering multi-carrier telecom telemetry for Bharti, MBNL, DIGI, DNB, and DTAC across distributed GCP projects with resilient event and file ingestion."
+  const TOPOLOGY_DATA = {
+    prod: {
+      nodes: {
+        ingest: { title: "Multi-Carrier Sources", sub: "Pub/Sub · GCS" },
+        process: { title: "Dataflow & Composer", sub: "Beam · Airflow" },
+        warehouse: { title: "BigQuery Warehouse", sub: "SQL · Integrity" },
+        quality: { title: "Cloud Monitoring", sub: "Great Expectations" },
+        recovery: { title: "Auto-Recovery Engine", sub: "Re-ingestion · SLA" }
+      },
+      details: {
+        ingest: {
+          badge: "STAGE 01 · INGESTION",
+          stack: "Pub/Sub · Cloud Storage · Python",
+          desc: "Ingesting production telecom feeds across distributed GCP projects for Bharti, MBNL, DIGI, DNB, and DTAC with deterministic pipeline triggers.",
+          kpi: "5 Global Carriers"
+        },
+        process: {
+          badge: "STAGE 02 · PROCESSING & ORCHESTRATION",
+          stack: "Dataflow / Beam · Cloud Composer (Airflow)",
+          desc: "Operating 500+ production pipelines and automating high-frequency operational workflows across Connection Factory, PMGCP, and Datalake.",
+          kpi: "500+ Production Pipelines"
+        },
+        warehouse: {
+          badge: "STAGE 03 · CURATED LAKEHOUSE",
+          stack: "BigQuery · SQL · Analytics Alignment",
+          desc: "Delivering curated, analytics-ready tables in collaboration with data scientists and analysts to guarantee end-to-end data integrity.",
+          kpi: "End-to-End Integrity"
+        },
+        quality: {
+          badge: "STAGE 04 · OBSERVABILITY",
+          stack: "Great Expectations · Cloud Monitoring",
+          desc: "Surfacing pipeline health metrics, schema drift, null anomalies, and freshness checks with proactive alerting before downstream impact.",
+          kpi: "Proactive SLA Alerting"
+        },
+        recovery: {
+          badge: "STAGE 05 · SELF-HEALING RECOVERY",
+          stack: "Automated Re-ingestion · Re-aggregation",
+          desc: "Restoring lost production data automatically through re-ingestion and re-aggregation, removing recurring manual intervention.",
+          kpi: "Zero-Touch Recovery"
+        }
+      }
     },
-    process: {
-      tag: "PROCESSING & ORCHESTRATION",
-      tools: "Dataflow / Apache Beam · Cloud Composer (Airflow)",
-      text: "Operating 500+ production batch and streaming pipelines, automating high-frequency manual workflows across Connection Factory, PMGCP, and Datalake."
-    },
-    curate: {
-      tag: "CURATED WAREHOUSE & QUALITY",
-      tools: "BigQuery · Great Expectations · SQL",
-      text: "Validating schema drift, null anomalies, and data freshness in collaboration with data scientists and analysts to guarantee end-to-end data integrity."
-    },
-    recover: {
-      tag: "OBSERVABILITY & AUTO-RECOVERY",
-      tools: "Cloud Monitoring · Automated Re-ingestion",
-      text: "Designing self-healing re-ingestion and re-aggregation recovery systems and resolving complex GCP incidents to sustain multi-carrier SLAs."
+    stream: {
+      nodes: {
+        ingest: { title: "Event Stream Ingest", sub: "Cloud Pub/Sub" },
+        process: { title: "Real-Time Beam", sub: "Dataflow · Python" },
+        warehouse: { title: "Curated BigQuery", sub: "Low-Latency Sink" },
+        quality: { title: "Composer + Terraform", sub: "Airflow · IaC" },
+        recovery: { title: "Quality & Recovery", sub: "Great Expectations" }
+      },
+      details: {
+        ingest: {
+          badge: "STREAM 01 · EVENT INGESTION",
+          stack: "Cloud Pub/Sub · Python",
+          desc: "Ingesting high-volume event streams into Pub/Sub topics designed for resilient, high-throughput streaming pipelines.",
+          kpi: "High Event Throughput"
+        },
+        process: {
+          badge: "STREAM 02 · REAL-TIME TRANSFORM",
+          stack: "Dataflow / Apache Beam · Python",
+          desc: "Processing streaming events in real time with Apache Beam on Dataflow, targeting sub-second end-to-end processing latency.",
+          kpi: "Sub-Second Latency Target"
+        },
+        warehouse: {
+          badge: "STREAM 03 · ANALYTICAL LANDING",
+          stack: "BigQuery · SQL",
+          desc: "Landing curated streaming records directly into BigQuery tables ready for real-time querying and validation.",
+          kpi: "Curated BigQuery Sink"
+        },
+        quality: {
+          badge: "STREAM 04 · ORCHESTRATION & IAC",
+          stack: "Cloud Composer (Airflow) · Terraform",
+          desc: "Orchestrating workflows via Cloud Composer (Airflow) while provisioning underlying GCP resources reproducibly with Terraform.",
+          kpi: "Infrastructure as Code"
+        },
+        recovery: {
+          badge: "STREAM 05 · OBSERVABILITY GATE",
+          stack: "Great Expectations · Cloud Monitoring",
+          desc: "Generalizing production recovery patterns into a reusable observability layer that validates data quality and triggers recovery.",
+          kpi: "Automated Remediation"
+        }
+      }
     }
   };
 
   const root = document.documentElement;
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
+  let currentMode = "prod";
+  let currentNode = "ingest";
 
   function showToast(message) {
     if (!toastEl) return;
@@ -38,200 +102,275 @@
     }, 2400);
   }
 
-  // Footer year
+  // Year
   const yearEl = document.getElementById("current-year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Theme management
+  // Theme (default to dark obsidian unless user saved light)
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
     try {
-      localStorage.setItem("portfolio-theme", theme);
+      localStorage.setItem("portfolio-theme-v2", theme);
     } catch {
-      // Ignore storage errors in restricted contexts
+      // Ignore storage failures
     }
   }
 
-  function initTheme() {
-    let saved = null;
-    try {
-      saved = localStorage.getItem("portfolio-theme");
-    } catch {
-      saved = null;
-    }
-    if (saved === "light" || saved === "dark") {
-      applyTheme(saved);
-    } else {
-      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-      applyTheme(prefersLight ? "light" : "dark");
-    }
+  try {
+    const savedTheme = localStorage.getItem("portfolio-theme-v2");
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+  } catch {
+    applyTheme("dark");
   }
 
   function toggleTheme() {
     const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     applyTheme(next);
-    showToast(`Switched to ${next} mode`);
+    showToast(`Switched to ${next} theme`);
   }
 
-  initTheme();
   document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
 
-  // Mobile menu
-  const mobileToggle = document.getElementById("mobile-menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-
-  function closeMobileDrawer() {
-    if (!mobileDrawer || !mobileToggle) return;
-    mobileDrawer.hidden = true;
-    mobileToggle.setAttribute("aria-expanded", "false");
+  // Scroll Progress Bar
+  const progressBar = document.getElementById("scroll-progress");
+  function updateProgress() {
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
   }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
 
-  mobileToggle?.addEventListener("click", () => {
-    if (!mobileDrawer) return;
-    const isOpen = !mobileDrawer.hidden;
-    mobileDrawer.hidden = isOpen;
-    mobileToggle.setAttribute("aria-expanded", String(!isOpen));
-  });
-
-  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-    link.addEventListener("click", closeMobileDrawer);
-  });
-
-  // Hero interactive pipeline stage inspector
-  const stageButtons = document.querySelectorAll(".stage-node");
-  const stageTagEl = document.getElementById("stage-detail-tag");
-  const stageToolsEl = document.getElementById("stage-detail-tools");
-  const stageTextEl = document.getElementById("stage-detail-text");
-
-  stageButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-stage");
-      const info = key ? PIPELINE_STAGES[key] : null;
-      if (!info) return;
-
-      stageButtons.forEach((item) => {
-        const active = item === btn;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-
-      if (stageTagEl) stageTagEl.textContent = info.tag;
-      if (stageToolsEl) stageToolsEl.textContent = info.tools;
-      if (stageTextEl) stageTextEl.textContent = info.text;
+  // Spotlight cursor tracking
+  document.querySelectorAll(".spotlight-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
   });
 
-  // Skills filter
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const skillGroups = document.querySelectorAll(".skill-group");
+  // Mobile Menu
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+  mobileToggle?.addEventListener("click", () => {
+    if (!mobileDrawer) return;
+    const open = mobileDrawer.hidden;
+    mobileDrawer.hidden = !open;
+    mobileToggle.setAttribute("aria-expanded", String(open));
+  });
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (!mobileDrawer || !mobileToggle) return;
+      mobileDrawer.hidden = true;
+      mobileToggle.setAttribute("aria-expanded", "false");
+    });
+  });
 
-  filterButtons.forEach((btn) => {
+  // Interactive Topology Console
+  const modeButtons = document.querySelectorAll(".mode-btn");
+  const topoNodes = document.querySelectorAll(".topo-node");
+  const inspBadge = document.getElementById("insp-badge");
+  const inspStack = document.getElementById("insp-stack");
+  const inspDesc = document.getElementById("insp-desc");
+  const inspKpi = document.getElementById("insp-kpi");
+
+  function renderTopology() {
+    const modeData = TOPOLOGY_DATA[currentMode];
+    if (!modeData) return;
+
+    const nodeOrder = ["ingest", "process", "warehouse", "quality", "recovery"];
+    nodeOrder.forEach((key, idx) => {
+      const tEl = document.getElementById(`node-${idx + 1}-title`);
+      const sEl = document.getElementById(`node-${idx + 1}-sub`);
+      if (tEl) tEl.textContent = modeData.nodes[key].title;
+      if (sEl) sEl.textContent = modeData.nodes[key].sub;
+    });
+
+    topoNodes.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-node") === currentNode);
+    });
+
+    const detail = modeData.details[currentNode];
+    if (detail) {
+      if (inspBadge) inspBadge.textContent = detail.badge;
+      if (inspStack) inspStack.textContent = detail.stack;
+      if (inspDesc) inspDesc.textContent = detail.desc;
+      if (inspKpi) inspKpi.textContent = detail.kpi;
+    }
+  }
+
+  modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const filter = btn.getAttribute("data-filter") || "all";
-      filterButtons.forEach((b) => {
+      const mode = btn.getAttribute("data-mode");
+      if (!mode || !TOPOLOGY_DATA[mode]) return;
+      currentMode = mode;
+      modeButtons.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-selected", String(active));
       });
+      renderTopology();
+    });
+  });
 
-      skillGroups.forEach((group) => {
-        const category = group.getAttribute("data-category");
-        const visible = filter === "all" || category === filter;
-        group.classList.toggle("is-hidden", !visible);
+  topoNodes.forEach((nodeBtn) => {
+    nodeBtn.addEventListener("click", () => {
+      const key = nodeBtn.getAttribute("data-node");
+      if (!key) return;
+      currentNode = key;
+      renderTopology();
+    });
+  });
+
+  renderTopology();
+
+  // Experience Role Tabs
+  const expTabs = document.querySelectorAll(".exp-tab");
+  const panelDe = document.getElementById("exp-panel-de");
+  const panelIntern = document.getElementById("exp-panel-intern");
+
+  expTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const role = tab.getAttribute("data-role");
+      expTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      if (panelDe && panelIntern) {
+        panelDe.hidden = role !== "de";
+        panelIntern.hidden = role !== "intern";
+      }
+    });
+  });
+
+  // Project View Tabs
+  document.querySelectorAll(".project-card").forEach((card) => {
+    const tabs = card.querySelectorAll(".proj-tab");
+    const panels = card.querySelectorAll(".proj-panel");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.getAttribute("data-target");
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
       });
     });
   });
 
-  // Copy to clipboard
+  // Interactive Skill Filters + Inspector Note
+  const filterPills = document.querySelectorAll(".filter-pill");
+  const stackCards = document.querySelectorAll(".stack-card");
+  const skillNoteEl = document.getElementById("skill-note");
+  const techChips = document.querySelectorAll(".tech-chip");
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const filter = pill.getAttribute("data-filter") || "all";
+      filterPills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-selected", String(active));
+      });
+      stackCards.forEach((card) => {
+        const cat = card.getAttribute("data-cat");
+        card.classList.toggle("is-hidden", filter !== "all" && cat !== filter);
+      });
+    });
+  });
+
+  techChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      techChips.forEach((c) => c.classList.remove("is-selected"));
+      chip.classList.add("is-selected");
+      const note = chip.getAttribute("data-note");
+      if (skillNoteEl && note) skillNoteEl.textContent = note;
+    });
+  });
+
+  // Copy to Clipboard
   async function copyText(text) {
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
       showToast(`Copied: ${text}`);
     } catch {
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "");
-      helper.style.position = "fixed";
-      helper.style.opacity = "0";
-      document.body.appendChild(helper);
-      helper.select();
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.setAttribute("readonly", "");
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
       document.execCommand("copy");
-      document.body.removeChild(helper);
+      document.body.removeChild(el);
       showToast(`Copied: ${text}`);
     }
   }
 
   document.querySelectorAll("[data-copy]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      copyText(btn.getAttribute("data-copy"));
-    });
+    btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy")));
   });
 
-  // Contact form mailto composer
+  // Contact Form
   const contactForm = document.getElementById("contact-form");
-  contactForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(contactForm);
-    const name = String(formData.get("name") || "").trim();
-    const subject = String(formData.get("subject") || "").trim();
-    const message = String(formData.get("message") || "").trim();
-
+  contactForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get("name") || "").trim();
+    const subject = String(data.get("subject") || "").trim();
+    const message = String(data.get("message") || "").trim();
     const body = `Hi Devesh,\n\n${message}\n\nBest regards,\n${name}`;
-    const mailtoUrl = `mailto:mail.deveshsrivastava@gmail.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:mail.deveshsrivastava@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoUrl;
     showToast("Opening email draft...");
   });
 
-  // Command palette
+  // Command Palette
   const cmdModal = document.getElementById("cmd-modal");
   const cmdInput = document.getElementById("cmd-input");
   const cmdItems = Array.from(document.querySelectorAll("#cmd-list li"));
+
+  function filterCmd(q) {
+    const query = q.trim().toLowerCase();
+    cmdItems.forEach((li) => {
+      li.hidden = query.length > 0 && !(li.textContent || "").toLowerCase().includes(query);
+    });
+  }
 
   function openCmd() {
     if (!cmdModal) return;
     cmdModal.hidden = false;
     if (cmdInput) {
       cmdInput.value = "";
-      filterCmdItems("");
+      filterCmd("");
       setTimeout(() => cmdInput.focus(), 10);
     }
   }
 
   function closeCmd() {
-    if (!cmdModal) return;
-    cmdModal.hidden = true;
-  }
-
-  function filterCmdItems(query) {
-    const q = query.trim().toLowerCase();
-    cmdItems.forEach((li) => {
-      const text = (li.textContent || "").toLowerCase();
-      li.hidden = q.length > 0 && !text.includes(q);
-    });
+    if (cmdModal) cmdModal.hidden = true;
   }
 
   document.getElementById("open-cmd-btn")?.addEventListener("click", openCmd);
   document.getElementById("close-cmd-btn")?.addEventListener("click", closeCmd);
   document.getElementById("cmd-backdrop")?.addEventListener("click", closeCmd);
-
-  cmdInput?.addEventListener("input", (e) => {
-    filterCmdItems(e.target.value);
-  });
+  cmdInput?.addEventListener("input", (e) => filterCmd(e.target.value));
 
   cmdItems.forEach((li) => {
-    const btn = li.querySelector("button");
-    btn?.addEventListener("click", () => {
-      const action = btn.getAttribute("data-action") || "";
+    li.querySelector("button")?.addEventListener("click", () => {
+      const action = li.querySelector("button")?.getAttribute("data-action") || "";
       closeCmd();
       if (action.startsWith("scroll:")) {
-        const target = document.querySelector(action.slice(7));
-        target?.scrollIntoView({ behavior: "smooth" });
+        document.querySelector(action.slice(7))?.scrollIntoView({ behavior: "smooth" });
       } else if (action.startsWith("copy:")) {
         copyText(action.slice(5));
       } else if (action === "theme") {
@@ -240,58 +379,44 @@
     });
   });
 
-  document.addEventListener("keydown", (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault();
-      if (cmdModal?.hidden) {
-        openCmd();
-      } else {
-        closeCmd();
-      }
-    } else if (event.key === "Escape" && cmdModal && !cmdModal.hidden) {
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      cmdModal?.hidden ? openCmd() : closeCmd();
+    } else if (e.key === "Escape" && cmdModal && !cmdModal.hidden) {
       closeCmd();
     }
   });
 
-  // Scroll-spy for top nav
+  // Scroll-spy & Reveal
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = navLinks
-    .map((link) => {
-      const id = link.getAttribute("href");
-      return id ? document.querySelector(id) : null;
-    })
-    .filter(Boolean);
+  const sections = navLinks.map((l) => document.querySelector(l.getAttribute("href") || "")).filter(Boolean);
 
   if ("IntersectionObserver" in window) {
-    const revealEls = document.querySelectorAll(".reveal");
-    const revealObserver = new IntersectionObserver(
+    const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
+            revealObs.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-    revealEls.forEach((el) => revealObserver.observe(el));
-
-    const navObserver = new IntersectionObserver(
+    const navObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = `#${entry.target.id}`;
-          navLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === id);
-          });
+          navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === id));
         });
       },
       { rootMargin: "-35% 0px -55% 0px" }
     );
-
-    sections.forEach((sec) => navObserver.observe(sec));
+    sections.forEach((sec) => navObs.observe(sec));
   } else {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
   }

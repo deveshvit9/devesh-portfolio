@@ -6,23 +6,23 @@
   <title>Devesh Srivastava — GCP Data Engineer &amp; Cloud Architect</title>
   <meta
     name="description"
-    content="Portfolio of Devesh Srivastava — GCP-certified Data Engineer (Professional Cloud Architect) with 3+ years building and operating 500+ production data pipelines at Ericsson."
+    content="Portfolio of Devesh Srivastava — Google Cloud Professional Cloud Architect & Data Engineer at Ericsson with 3+ years operating 500+ production data pipelines across global telecom carriers."
   />
   <meta property="og:title" content="Devesh Srivastava — GCP Data Engineer &amp; Cloud Architect" />
   <meta
     property="og:description"
-    content="3+ years architecting and operating 500+ production GCP data pipelines for global telecom carriers. LeetCode Knight &amp; Codeforces Expert."
+    content="Architecting 500+ resilient GCP data pipelines for global telecom carriers. LeetCode Knight (1990) · Codeforces Expert (1894)."
   />
   <meta property="og:type" content="website" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M18 44V20h11c8 0 13 4.5 13 12s-5 12-13 12H18zm7-6h4c4.3 0 6.5-2.2 6.5-6s-2.2-6-6.5-6h-4v12z' fill='%2322d3ee'/%3E%3Ccircle cx='48' cy='20' r='4' fill='%2334d399'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050811'/%3E%3Cpath d='M17 44V20h12c8.5 0 13.5 4.4 13.5 12S37.5 44 29 44H17zm7-5.8h4.6c4.4 0 6.8-2.2 6.8-6.2s-2.4-6.2-6.8-6.2H24v12.4z' fill='url(%23g)'/%3E%3Ccircle cx='49' cy='19' r='4' fill='%2334d399'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -30,35 +30,52 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Navigation -->
+  <!-- Ambient Background Layers -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating Glass Header -->
   <header class="site-header" id="top">
-    <div class="container nav-container">
+    <div class="nav-shell">
       <a href="#top" class="brand" aria-label="Devesh Srivastava Home">
-        <span class="brand-mark" aria-hidden="true">DS</span>
-        <span class="brand-text">
+        <span class="brand-mark" aria-hidden="true">
+          <span>DS</span>
+        </span>
+        <span class="brand-meta">
           <strong>Devesh Srivastava</strong>
-          <small>Data Engineer · GCP Architect</small>
+          <small>Cloud Architect · Data Engineer</small>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="#impact" class="nav-link">Overview</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#skills" class="nav-link">Stack</a>
         <a href="#credentials" class="nav-link">Credentials</a>
-        <a href="#recognition" class="nav-link">Recognition</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="nav-actions">
         <button
           type="button"
-          class="icon-btn cmd-trigger"
+          class="cmd-pill"
           id="open-cmd-btn"
           aria-label="Open quick navigation command palette"
-          title="Quick jump (Ctrl/Cmd + K)"
+          title="Command Palette (Ctrl/Cmd + K)"
         >
-          <span class="mono-kbd">⌘K</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
         </button>
 
         <button
@@ -66,7 +83,7 @@
           class="icon-btn"
           id="theme-toggle"
           aria-label="Toggle light and dark theme"
-          title="Toggle theme"
+          title="Switch theme"
         >
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -86,21 +103,21 @@
           aria-controls="mobile-drawer"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav aria-label="Mobile Navigation" class="mobile-nav-list">
+        <a href="#impact" class="mobile-nav-link">Overview</a>
         <a href="#experience" class="mobile-nav-link">Experience</a>
         <a href="#projects" class="mobile-nav-link">Projects</a>
-        <a href="#skills" class="mobile-nav-link">Skills</a>
-        <a href="#credentials" class="mobile-nav-link">Certifications &amp; CP</a>
+        <a href="#skills" class="mobile-nav-link">Stack</a>
+        <a href="#credentials" class="mobile-nav-link">Credentials &amp; CP</a>
         <a href="#recognition" class="mobile-nav-link">Recognition &amp; Education</a>
         <a href="#contact" class="mobile-nav-link">Contact</a>
       </nav>
@@ -110,35 +127,36 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero section">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <div class="status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>GCP Professional Cloud Architect · Data Engineer @ Ericsson</span>
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <div class="availability-badge">
+            <span class="pulse-ring" aria-hidden="true"></span>
+            <span>GCP Professional Cloud Architect</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Ericsson Global Services</span>
           </div>
 
-          <h1 class="hero-title">
-            Building reliable, large-scale
-            <span class="gradient-text">data infrastructure</span> on GCP.
+          <p class="hero-eyebrow">Devesh Srivastava</p>
+          <h1 class="hero-headline">
+            Engineering <span class="text-gradient">500+ production</span><br />
+            data pipelines on Google Cloud.
           </h1>
 
-          <p class="hero-summary">
-            I’m <strong>Devesh Srivastava</strong>, a Data Engineer with <strong>3+ years</strong> building and operating
-            production data systems at Ericsson—where I’ve architected and managed <strong>500+ data pipelines</strong>
-            serving global telecom carriers. Backed by a strong algorithmic foundation (<strong>LeetCode Knight</strong>,
-            <strong>Codeforces Expert</strong>) and recognized globally for high-impact engineering.
+          <p class="hero-lead">
+            GCP-certified Data Engineer with <strong>3+ years</strong> architecting, automating, and safeguarding
+            large-scale telecom data infrastructure for global carriers. Combines production reliability with deep
+            algorithmic rigor (<strong>LeetCode Knight 1990</strong> · <strong>Codeforces Expert 1894</strong>).
           </p>
 
-          <div class="hero-cta-row">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore Projects</span>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-glow">
+              <span>Explore Architecture</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M5 12h14M13 5l7 7-7 7"></path>
               </svg>
             </a>
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            <button type="button" class="btn btn-ghost" id="copy-email-hero" data-copy="mail.deveshsrivastava@gmail.com">
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+            <button type="button" class="btn btn-subtle" data-copy="mail.deveshsrivastava@gmail.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -147,28 +165,28 @@
             </button>
           </div>
 
-          <div class="hero-meta-links">
-            <span class="meta-chip">
+          <div class="hero-foot-strip">
+            <span class="info-pill">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              Noida, UP
+              Noida, UP, India
             </span>
             <a
               href="https://www.linkedin.com/in/devesh-srivastava-8617a4218"
               target="_blank"
               rel="noopener noreferrer"
-              class="meta-chip meta-link"
+              class="info-pill link-pill"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
-              LinkedIn Profile
+              LinkedIn ↗
             </a>
-            <button type="button" class="meta-chip meta-link" onclick="window.print()">
+            <button type="button" class="info-pill link-pill" onclick="window.print()">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <polyline points="6 9 6 2 18 2 18 9"></polyline>
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
@@ -179,269 +197,353 @@
           </div>
         </div>
 
-        <!-- Interactive Pipeline Architecture Inspector -->
-        <aside class="hero-card reveal" aria-label="Interactive Data Pipeline Blueprint">
-          <div class="card-topbar">
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <!-- Signature Interactive GCP Architecture Console -->
+        <aside class="console-frame spotlight-card reveal" aria-label="Interactive GCP Pipeline Topology">
+          <div class="console-header">
+            <div class="console-title-group">
+              <div class="mac-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="console-filename">gcp-data-mesh.topology</span>
             </div>
-            <span class="mono-label">gcp-production-topology.yaml</span>
-            <span class="live-badge">500+ pipelines</span>
+            <div class="topology-mode-switch" role="tablist" aria-label="Topology View">
+              <button type="button" class="mode-btn is-active" data-mode="prod" role="tab" aria-selected="true">
+                Production (500+)
+              </button>
+              <button type="button" class="mode-btn" data-mode="stream" role="tab" aria-selected="false">
+                Streaming IaC
+              </button>
+            </div>
           </div>
 
-          <p class="blueprint-hint">Click any stage to inspect production responsibilities:</p>
+          <!-- Animated SVG Flow Canvas -->
+          <div class="topology-canvas">
+            <svg class="topology-lines" viewBox="0 0 560 220" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3" />
+                  <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+              <!-- Paths connecting nodes -->
+              <path id="flow-1" class="flow-path" d="M126 60 C 165 60, 175 60, 212 60" stroke="url(#pipeGrad)" stroke-width="2" />
+              <path id="flow-2" class="flow-path" d="M348 60 C 385 60, 395 60, 434 60" stroke="url(#pipeGrad)" stroke-width="2" />
+              <path id="flow-3" class="flow-path" d="M495 92 C 495 125, 495 125, 495 142" stroke="url(#pipeGrad)" stroke-width="2" />
+              <path id="flow-4" class="flow-path" d="M434 172 C 360 172, 260 172, 162 172" stroke="#34d399" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 5" />
+              <path id="flow-5" class="flow-path" d="M90 142 C 90 112, 90 112, 90 92" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="4 4" />
+            </svg>
 
-          <div class="pipeline-stages" role="tablist" aria-label="Pipeline stages">
-            <button
-              type="button"
-              class="stage-node is-active"
-              role="tab"
-              aria-selected="true"
-              data-stage="ingest"
-            >
-              <span class="stage-step">01</span>
-              <div>
-                <strong>Multi-Carrier Ingestion</strong>
-                <small>Pub/Sub · Cloud Storage</small>
-              </div>
-              <span class="stage-status">Active</span>
-            </button>
+            <div class="node-grid">
+              <button type="button" class="topo-node node-1 is-active" data-node="ingest">
+                <span class="node-kicker">01 · INGEST</span>
+                <strong id="node-1-title">Multi-Carrier Sources</strong>
+                <small id="node-1-sub">Pub/Sub · GCS</small>
+              </button>
 
-            <div class="stage-connector" aria-hidden="true"><span></span></div>
+              <button type="button" class="topo-node node-2" data-node="process">
+                <span class="node-kicker">02 · COMPUTE</span>
+                <strong id="node-2-title">Dataflow &amp; Composer</strong>
+                <small id="node-2-sub">Beam · Airflow</small>
+              </button>
 
-            <button
-              type="button"
-              class="stage-node"
-              role="tab"
-              aria-selected="false"
-              data-stage="process"
-            >
-              <span class="stage-step">02</span>
-              <div>
-                <strong>Stream &amp; Batch Processing</strong>
-                <small>Dataflow / Beam · Composer</small>
-              </div>
-              <span class="stage-status">Orchestrated</span>
-            </button>
+              <button type="button" class="topo-node node-3" data-node="warehouse">
+                <span class="node-kicker">03 · CURATE</span>
+                <strong id="node-3-title">BigQuery Warehouse</strong>
+                <small id="node-3-sub">SQL · Integrity</small>
+              </button>
 
-            <div class="stage-connector" aria-hidden="true"><span></span></div>
+              <button type="button" class="topo-node node-4" data-node="quality">
+                <span class="node-kicker">04 · OBSERVE</span>
+                <strong id="node-4-title">Cloud Monitoring</strong>
+                <small id="node-4-sub">Great Expectations</small>
+              </button>
 
-            <button
-              type="button"
-              class="stage-node"
-              role="tab"
-              aria-selected="false"
-              data-stage="curate"
-            >
-              <span class="stage-step">03</span>
-              <div>
-                <strong>Warehouse &amp; Integrity</strong>
-                <small>BigQuery · Great Expectations</small>
-              </div>
-              <span class="stage-status">Curated</span>
-            </button>
-
-            <div class="stage-connector" aria-hidden="true"><span></span></div>
-
-            <button
-              type="button"
-              class="stage-node"
-              role="tab"
-              aria-selected="false"
-              data-stage="recover"
-            >
-              <span class="stage-step">04</span>
-              <div>
-                <strong>Observability &amp; Auto-Recovery</strong>
-                <small>Cloud Monitoring · Re-ingestion</small>
-              </div>
-              <span class="stage-status">SLA Guard</span>
-            </button>
+              <button type="button" class="topo-node node-5" data-node="recovery">
+                <span class="node-kicker">05 · HEAL</span>
+                <strong id="node-5-title">Auto-Recovery Engine</strong>
+                <small id="node-5-sub">Re-ingestion · SLA</small>
+              </button>
+            </div>
           </div>
 
-          <div class="stage-detail-box" id="stage-detail-box" role="tabpanel">
-            <div class="stage-detail-header">
-              <span class="mono-tag" id="stage-detail-tag">INGESTION LAYER</span>
-              <span class="stage-detail-tools" id="stage-detail-tools">Pub/Sub · Cloud Storage · Python</span>
+          <div class="telemetry-inspector" aria-live="polite">
+            <div class="telemetry-top">
+              <span class="telemetry-badge" id="insp-badge">STAGE 01 · INGESTION</span>
+              <span class="telemetry-stack" id="insp-stack">Pub/Sub · Cloud Storage · Python</span>
             </div>
-            <p id="stage-detail-text">
-              Delivering multi-carrier telecom telemetry for Bharti, MBNL, DIGI, DNB, and DTAC across distributed GCP
-              projects with resilient event and file ingestion.
+            <p class="telemetry-desc" id="insp-desc">
+              Ingesting production telecom feeds across distributed GCP projects for Bharti, MBNL, DIGI, DNB, and DTAC
+              with deterministic pipeline triggers.
             </p>
+            <div class="telemetry-footer">
+              <span><i class="dot-ok" aria-hidden="true"></i> <strong id="insp-kpi">5 Global Carriers</strong></span>
+              <span class="hint-text">Click any node above to inspect</span>
+            </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Key Metrics Strip -->
-    <section class="metrics-strip" aria-label="Key Career Highlights">
-      <div class="container metrics-grid">
-        <div class="metric-card reveal">
-          <span class="metric-value">500+</span>
-          <span class="metric-label">Production Data Pipelines</span>
-          <span class="metric-sub">Architected &amp; operated across GCP</span>
+    <!-- Bento Grid Overview -->
+    <section class="section" id="impact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Executive Snapshot</span>
+          <h2 class="section-title">Scale, Reliability &amp; Algorithmic Depth</h2>
         </div>
-        <div class="metric-card reveal">
-          <span class="metric-value">5</span>
-          <span class="metric-label">Global Telecom Carriers</span>
-          <span class="metric-sub">Bharti, MBNL, DIGI, DNB, DTAC</span>
-        </div>
-        <div class="metric-card reveal">
-          <span class="metric-value">1990</span>
-          <span class="metric-label">LeetCode Knight</span>
-          <span class="metric-sub">Top 5% · 600+ DSA solved</span>
-        </div>
-        <div class="metric-card reveal">
-          <span class="metric-value">1894</span>
-          <span class="metric-label">Codeforces Expert</span>
-          <span class="metric-sub">Max rating · Competitive algorithmic rigor</span>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide spotlight-card reveal">
+            <div class="bento-label">Production Estate</div>
+            <div class="bento-big-stat">
+              <span class="stat-num" data-count="500" data-suffix="+">500+</span>
+              <span class="stat-caption">Production Data Pipelines</span>
+            </div>
+            <p class="bento-copy">
+              Architected and operated across multi-project Google Cloud environments, powering mission-critical
+              analytics and SLA-bound reporting for five global telecom carriers.
+            </p>
+            <div class="carrier-bar" aria-label="Telecom carriers served">
+              <span>Bharti</span>
+              <span>MBNL</span>
+              <span>DIGI</span>
+              <span>DNB</span>
+              <span>DTAC</span>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-label">Competitive Programming</div>
+            <div class="cp-meter-list">
+              <div class="cp-meter-item">
+                <div class="cp-meter-row">
+                  <strong>LeetCode Knight</strong>
+                  <span class="accent-mono">1990 · Top 5%</span>
+                </div>
+                <div class="meter-track"><span style="width: 88%"></span></div>
+              </div>
+              <div class="cp-meter-item">
+                <div class="cp-meter-row">
+                  <strong>Codeforces Expert</strong>
+                  <span class="emerald-mono">1894 Max</span>
+                </div>
+                <div class="meter-track emerald"><span style="width: 82%"></span></div>
+              </div>
+            </div>
+            <p class="bento-footnote"><strong>600+</strong> DSA problems solved backing high-throughput system design.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-label">Global Recognition</div>
+            <h3 class="bento-heading">Ericsson CEO Award &amp; Global YTF Champion</h3>
+            <p class="bento-copy">
+              Honored with the <strong>Key Contributor Award</strong> by the Ericsson CEO, named <strong>Champion, Young
+              Talent Forum (Global)</strong>, and awarded equity (shares, RSUs, synthetic shares).
+            </p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-label">Cloud Credentials</div>
+            <div class="mini-cert-stack">
+              <span class="mini-cert pro">Professional Cloud Architect</span>
+              <span class="mini-cert">Associate Cloud Engineer</span>
+              <span class="mini-cert">Cloud Digital Leader</span>
+              <span class="mini-cert">ITIL Foundation</span>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal">
+            <div class="bento-label">Automation Impact</div>
+            <div class="bento-big-stat compact">
+              <span class="stat-num">Zero-Touch</span>
+            </div>
+            <p class="bento-copy">
+              Built automated re-ingestion &amp; re-aggregation recovery workflows and eliminated high-frequency manual
+              pipeline interventions.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Experience Section -->
-    <section class="section" id="experience">
+    <section class="section section-tinted" id="experience">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Career Journey</span>
-          <h2 class="section-title">Experience at Ericsson</h2>
-          <p class="section-subtitle">
-            3+ years building, automating, and safeguarding production data platforms in a high-SLA telecom environment.
+        <div class="section-head reveal">
+          <span class="eyebrow">Work History</span>
+          <h2 class="section-title">Experience at Ericsson India Global Services</h2>
+          <p class="section-sub">
+            Over 3 years progressing from intern to full-time Data Engineer owning multi-carrier GCP production platforms in Noida.
           </p>
         </div>
 
-        <div class="timeline">
-          <!-- Role 1 -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="role-header">
-                <div>
-                  <div class="role-badge-row">
-                    <span class="badge badge-accent">Full-Time</span>
-                    <span class="role-period">Sep 2023 – Present</span>
-                  </div>
-                  <h3 class="role-title">Data Engineer</h3>
-                  <p class="role-org">Ericsson India Global Services · Noida</p>
-                </div>
-                <div class="carrier-pills" aria-label="Supported telecom carriers">
-                  <span>Bharti</span>
-                  <span>MBNL</span>
-                  <span>DIGI</span>
-                  <span>DNB</span>
-                  <span>DTAC</span>
-                </div>
-              </div>
+        <div class="exp-shell reveal">
+          <div class="exp-tabs" role="tablist" aria-label="Roles at Ericsson">
+            <button type="button" class="exp-tab is-active" data-role="de" role="tab" aria-selected="true">
+              <span class="exp-tab-period">Sep 2023 – Present</span>
+              <strong>Data Engineer</strong>
+              <small>Full-Time · Noida</small>
+            </button>
+            <button type="button" class="exp-tab" data-role="intern" role="tab" aria-selected="false">
+              <span class="exp-tab-period">Feb 2023 – Sep 2023</span>
+              <strong>Data Engineering Intern</strong>
+              <small>Core GCP Platforms · Noida</small>
+            </button>
+          </div>
 
-              <ul class="bullet-list">
-                <li>
+          <div class="exp-detail spotlight-card" id="exp-panel-de" role="tabpanel">
+            <div class="exp-detail-head">
+              <div>
+                <span class="role-chip">Current Role · Full-Time</span>
+                <h3>Data Engineer — Ericsson India Global Services</h3>
+                <p class="exp-loc">Noida, UP · Sep 2023 – Present</p>
+              </div>
+              <div class="scope-tags">
+                <span>500+ Pipelines</span>
+                <span>Multi-Project GCP</span>
+                <span>SLA Ownership</span>
+              </div>
+            </div>
+
+            <div class="impact-highlights">
+              <div class="impact-tile">
+                <strong>Multi-Carrier Scale</strong>
+                <p>
                   Architected and operated <strong>500+ production data pipelines</strong> across multiple GCP projects,
                   delivering data for global telecom carriers including Bharti, MBNL, DIGI, DNB, and DTAC.
-                </li>
-                <li>
-                  Designed <strong>automated data-recovery systems</strong> using re-ingestion and re-aggregation,
+                </p>
+              </div>
+              <div class="impact-tile">
+                <strong>Automated Data Recovery</strong>
+                <p>
+                  Designed automated data-recovery systems using <strong>re-ingestion and re-aggregation</strong>,
                   restoring lost production data and removing recurring manual intervention from critical workflows.
-                </li>
-                <li>
+                </p>
+              </div>
+              <div class="impact-tile">
+                <strong>Operations Automation</strong>
+                <p>
                   Automated high-frequency manual operations across the pipeline estate, streamlining production
                   turnaround and freeing engineering time for higher-value work.
-                </li>
-                <li>
-                  Drove resolution of complex production incidents in GCP, sustaining SLA commitments across a
-                  multi-carrier environment.
-                </li>
-                <li>
-                  Collaborated with data scientists and analysts to guarantee end-to-end data integrity in production.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Role 2 -->
-          <article class="timeline-item reveal">
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="role-header">
-                <div>
-                  <div class="role-badge-row">
-                    <span class="badge">Internship</span>
-                    <span class="role-period">Feb 2023 – Sep 2023</span>
-                  </div>
-                  <h3 class="role-title">Data Engineering Intern</h3>
-                  <p class="role-org">Ericsson India Global Services · Noida</p>
-                </div>
-                <div class="carrier-pills" aria-label="Core platforms">
-                  <span>Connection Factory</span>
-                  <span>PMGCP</span>
-                  <span>Datalake</span>
-                </div>
+                </p>
               </div>
+              <div class="impact-tile">
+                <strong>Incident &amp; Integrity Ownership</strong>
+                <p>
+                  Drove resolution of complex production incidents in GCP to sustain multi-carrier SLAs, and partnered
+                  with data scientists and analysts to guarantee end-to-end data integrity.
+                </p>
+              </div>
+            </div>
+          </div>
 
-              <ul class="bullet-list">
-                <li>
+          <div class="exp-detail spotlight-card" id="exp-panel-intern" role="tabpanel" hidden>
+            <div class="exp-detail-head">
+              <div>
+                <span class="role-chip">Internship → Full-Time Conversion</span>
+                <h3>Data Engineering Intern — Ericsson India Global Services</h3>
+                <p class="exp-loc">Noida, UP · Feb 2023 – Sep 2023</p>
+              </div>
+              <div class="scope-tags">
+                <span>Connection Factory</span>
+                <span>PMGCP</span>
+                <span>Datalake</span>
+              </div>
+            </div>
+
+            <div class="impact-highlights">
+              <div class="impact-tile">
+                <strong>Core Platform Pipelines</strong>
+                <p>
                   Built and integrated GCP data pipelines for core platforms — <strong>Connection Factory</strong>,
                   <strong>PMGCP</strong>, and <strong>Datalake</strong>.
-                </li>
-                <li>
+                </p>
+              </div>
+              <div class="impact-tile">
+                <strong>Workflow Automation</strong>
+                <p>
                   Automated pipeline tasks supporting production workflows, accelerating onboarding into full-time
                   engineering.
-                </li>
-                <li>
+                </p>
+              </div>
+              <div class="impact-tile">
+                <strong>Production Triage</strong>
+                <p>
                   Resolved user- and analyst-reported production incidents in the GCP environment.
-                </li>
-              </ul>
+                </p>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section section-alt" id="projects">
+    <!-- Featured Projects -->
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Engineering Builds</span>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">
-            Translating production patterns—low-latency streaming, infrastructure as code, and automated recovery—into
-            reusable data systems.
+        <div class="section-head reveal">
+          <span class="eyebrow">System Design &amp; Builds</span>
+          <h2 class="section-title">Featured Data Engineering Projects</h2>
+          <p class="section-sub">
+            Turning real-world production challenges into reusable streaming and self-healing observability architectures.
           </p>
         </div>
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="status-tag status-progress">In Progress</span>
-              <span class="mono-label">Streaming · IaC</span>
+          <article class="project-card spotlight-card reveal">
+            <div class="project-head">
+              <span class="status-pill-live">In Progress</span>
+              <span class="mono-id">PRJ-01 · STREAMING</span>
             </div>
-            <h3 class="project-title">Real-Time Streaming Data Pipeline</h3>
-            <p class="project-desc">
-              End-to-end streaming data platform ingesting high-volume event data through Pub/Sub, transforming events in
-              real time with Dataflow/Apache Beam, and landing curated analytical tables in BigQuery.
+            <h3>Real-Time Streaming Data Pipeline</h3>
+            <p class="project-summary">
+              End-to-end streaming data platform ingesting high-volume event streams through Pub/Sub, transforming in
+              real time via Dataflow/Apache Beam, and landing curated analytics tables in BigQuery.
             </p>
 
-            <div class="mini-arch" aria-label="Streaming pipeline architecture">
-              <span>Pub/Sub</span>
-              <span class="arrow" aria-hidden="true">→</span>
-              <span>Dataflow / Beam</span>
-              <span class="arrow" aria-hidden="true">→</span>
-              <span>BigQuery</span>
+            <div class="project-switch" role="tablist" aria-label="Project 1 view">
+              <button type="button" class="proj-tab is-active" data-target="p1-arch" role="tab" aria-selected="true">
+                Architecture Flow
+              </button>
+              <button type="button" class="proj-tab" data-target="p1-specs" role="tab" aria-selected="false">
+                Engineering Specs
+              </button>
             </div>
 
-            <ul class="bullet-list compact">
-              <li>
-                Ingesting high-volume event streams via <strong>Pub/Sub</strong> with real-time processing in
-                <strong>Dataflow / Apache Beam</strong>.
-              </li>
-              <li>
-                Orchestrated via <strong>Cloud Composer (Airflow)</strong> and provisioned as Infrastructure as Code with
-                <strong>Terraform</strong>.
-              </li>
-              <li>Targeting sub-second processing latency at high event throughput.</li>
-            </ul>
+            <div class="proj-panel" id="p1-arch">
+              <div class="arch-flow">
+                <div class="arch-step">
+                  <small>Ingest</small>
+                  <strong>Cloud Pub/Sub</strong>
+                </div>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <div class="arch-step">
+                  <small>Transform</small>
+                  <strong>Dataflow / Beam</strong>
+                </div>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <div class="arch-step">
+                  <small>Curate</small>
+                  <strong>BigQuery</strong>
+                </div>
+              </div>
+              <div class="arch-infra-bar">
+                <span>Orchestration: <strong>Cloud Composer (Airflow)</strong></span>
+                <span>Provisioning: <strong>Terraform (IaC)</strong></span>
+              </div>
+            </div>
 
-            <div class="tech-tags">
+            <div class="proj-panel" id="p1-specs" hidden>
+              <ul class="spec-list">
+                <li>High-volume event ingestion via Pub/Sub with real-time Apache Beam / Dataflow transforms.</li>
+                <li>Orchestrated with Cloud Composer (Airflow) and provisioned reproducibly via Terraform IaC.</li>
+                <li>Engineered targeting sub-second processing latency at high event throughput.</li>
+              </ul>
+            </div>
+
+            <div class="stack-row">
               <span>Python</span>
               <span>Pub/Sub</span>
               <span>Dataflow / Apache Beam</span>
@@ -452,39 +554,58 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="status-tag status-progress">In Progress</span>
-              <span class="mono-label">Observability · Reliability</span>
+          <article class="project-card spotlight-card reveal">
+            <div class="project-head">
+              <span class="status-pill-live">In Progress</span>
+              <span class="mono-id">PRJ-02 · OBSERVABILITY</span>
             </div>
-            <h3 class="project-title">Data Quality &amp; Pipeline Observability Framework</h3>
-            <p class="project-desc">
-              Reusable observability and self-healing layer that validates production datasets, alerts on anomalies, and
-              automatically triggers recovery workflows when quality checks fail.
+            <h3>Data Quality &amp; Pipeline Observability Framework</h3>
+            <p class="project-summary">
+              Reusable validation and self-healing observability layer detecting schema drift, null anomalies, and
+              freshness breaches across pipelines—automatically triggering recovery on failure.
             </p>
 
-            <div class="mini-arch" aria-label="Observability framework flow">
-              <span>Great Expectations</span>
-              <span class="arrow" aria-hidden="true">→</span>
-              <span>Cloud Monitoring</span>
-              <span class="arrow" aria-hidden="true">→</span>
-              <span>Auto-Recovery</span>
+            <div class="project-switch" role="tablist" aria-label="Project 2 view">
+              <button type="button" class="proj-tab is-active" data-target="p2-arch" role="tab" aria-selected="true">
+                Architecture Flow
+              </button>
+              <button type="button" class="proj-tab" data-target="p2-specs" role="tab" aria-selected="false">
+                Engineering Specs
+              </button>
             </div>
 
-            <ul class="bullet-list compact">
-              <li>
-                Validating <strong>schema drift</strong>, <strong>null anomalies</strong>, and <strong>data freshness</strong>
-                across BigQuery and Airflow pipelines.
-              </li>
-              <li>
-                Auto-triggering recovery pipelines on validation failure, generalizing production re-ingestion patterns.
-              </li>
-              <li>
-                Surfacing pipeline health metrics and actionable alerts through <strong>GCP Cloud Monitoring</strong>.
-              </li>
-            </ul>
+            <div class="proj-panel" id="p2-arch">
+              <div class="arch-flow">
+                <div class="arch-step">
+                  <small>Validate</small>
+                  <strong>Great Expectations</strong>
+                </div>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <div class="arch-step">
+                  <small>Alert</small>
+                  <strong>Cloud Monitoring</strong>
+                </div>
+                <span class="arch-arrow" aria-hidden="true">→</span>
+                <div class="arch-step">
+                  <small>Remediate</small>
+                  <strong>Auto-Recovery</strong>
+                </div>
+              </div>
+              <div class="arch-infra-bar">
+                <span>Checks: <strong>Schema Drift · Nulls · Freshness</strong></span>
+                <span>Target: <strong>BigQuery + Airflow</strong></span>
+              </div>
+            </div>
 
-            <div class="tech-tags">
+            <div class="proj-panel" id="p2-specs" hidden>
+              <ul class="spec-list">
+                <li>Validates schema drift, null anomalies, and data freshness across BigQuery &amp; Airflow pipelines.</li>
+                <li>Auto-triggers recovery workflows upon failure, generalizing production re-ingestion patterns.</li>
+                <li>Surfaces pipeline health metrics and alerting through GCP Cloud Monitoring.</li>
+              </ul>
+            </div>
+
+            <div class="stack-row">
               <span>Python</span>
               <span>Great Expectations</span>
               <span>Airflow</span>
@@ -496,74 +617,78 @@
       </div>
     </section>
 
-    <!-- Technical Skills Section -->
-    <section class="section" id="skills">
+    <!-- Interactive Technical Stack -->
+    <section class="section section-tinted" id="skills">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Tech Stack</span>
-          <h2 class="section-title">Technical Skills</h2>
-          <p class="section-subtitle">
-            Core languages, Google Cloud Platform services, and DevOps tooling used in production.
-          </p>
+        <div class="section-head reveal">
+          <span class="eyebrow">Technical Arsenal</span>
+          <h2 class="section-title">Cloud Ecosystem &amp; Engineering Stack</h2>
+          <p class="section-sub">Filter by layer or click any skill chip to view its role in production.</p>
         </div>
 
-        <div class="skill-filters reveal" role="tablist" aria-label="Filter skills by category">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-            All Stack
-          </button>
-          <button type="button" class="filter-btn" data-filter="gcp" role="tab" aria-selected="false">
-            Cloud (GCP)
-          </button>
-          <button type="button" class="filter-btn" data-filter="languages" role="tab" aria-selected="false">
-            Languages
-          </button>
-          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">
-            Tools &amp; Platforms
-          </button>
+        <div class="stack-controls reveal">
+          <div class="filter-pills" role="tablist" aria-label="Skill category filter">
+            <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+              All (17)
+            </button>
+            <button type="button" class="filter-pill" data-filter="gcp" role="tab" aria-selected="false">
+              Cloud · GCP (9)
+            </button>
+            <button type="button" class="filter-pill" data-filter="languages" role="tab" aria-selected="false">
+              Languages (3)
+            </button>
+            <button type="button" class="filter-pill" data-filter="tools" role="tab" aria-selected="false">
+              Tools &amp; Platforms (5)
+            </button>
+          </div>
+          <div class="skill-inspector-bar" id="skill-inspector" aria-live="polite">
+            <span class="mono-id">STACK NOTE:</span>
+            <span id="skill-note">Google Cloud Platform core data stack powering 500+ production pipelines.</span>
+          </div>
         </div>
 
-        <div class="skills-grid" id="skills-grid">
-          <div class="skill-group reveal" data-category="gcp">
-            <div class="skill-group-head">
+        <div class="stack-grid">
+          <div class="stack-card spotlight-card reveal" data-cat="gcp">
+            <div class="stack-card-head">
               <h3>Cloud (GCP)</h3>
-              <span class="mono-label">9 services</span>
+              <span class="mono-id">9 SERVICES</span>
             </div>
-            <div class="skill-pills">
-              <span class="skill-pill highlight">BigQuery</span>
-              <span class="skill-pill highlight">Dataflow</span>
-              <span class="skill-pill highlight">Pub/Sub</span>
-              <span class="skill-pill highlight">Cloud Composer (Airflow)</span>
-              <span class="skill-pill">Cloud Functions</span>
-              <span class="skill-pill">Compute Engine</span>
-              <span class="skill-pill">GKE</span>
-              <span class="skill-pill">Cloud SQL</span>
-              <span class="skill-pill">Cloud Storage</span>
+            <div class="chip-cloud">
+              <button type="button" class="tech-chip primary" data-note="BigQuery — Curated analytical warehouse, SQL transformations, and data integrity validation.">BigQuery</button>
+              <button type="button" class="tech-chip primary" data-note="Dataflow — Distributed batch & real-time Apache Beam pipeline execution.">Dataflow</button>
+              <button type="button" class="tech-chip primary" data-note="Pub/Sub — High-throughput event ingestion backbone for streaming pipelines.">Pub/Sub</button>
+              <button type="button" class="tech-chip primary" data-note="Cloud Composer (Airflow) — Managed DAG orchestration across 500+ production pipelines.">Cloud Composer (Airflow)</button>
+              <button type="button" class="tech-chip" data-note="Cloud Functions — Event-driven serverless triggers and lightweight automation.">Cloud Functions</button>
+              <button type="button" class="tech-chip" data-note="Compute Engine — Managed VM workloads supporting data engineering operations.">Compute Engine</button>
+              <button type="button" class="tech-chip" data-note="GKE — Containerized orchestration on Google Kubernetes Engine.">GKE</button>
+              <button type="button" class="tech-chip" data-note="Cloud SQL — Managed relational databases for pipeline metadata and state.">Cloud SQL</button>
+              <button type="button" class="tech-chip" data-note="Cloud Storage — Scalable staging and datalake storage across multi-carrier feeds.">Cloud Storage</button>
             </div>
           </div>
 
-          <div class="skill-group reveal" data-category="languages">
-            <div class="skill-group-head">
+          <div class="stack-card spotlight-card reveal" data-cat="languages">
+            <div class="stack-card-head">
               <h3>Languages</h3>
-              <span class="mono-label">3 core</span>
+              <span class="mono-id">3 CORE</span>
             </div>
-            <div class="skill-pills">
-              <span class="skill-pill highlight">Python</span>
-              <span class="skill-pill highlight">SQL</span>
-              <span class="skill-pill">Java</span>
+            <div class="chip-cloud">
+              <button type="button" class="tech-chip primary" data-note="Python — Pipeline automation, Apache Beam/Dataflow, Great Expectations, and recovery tooling.">Python</button>
+              <button type="button" class="tech-chip primary" data-note="SQL — Complex BigQuery transformations, data reconciliation, and analytical integrity.">SQL</button>
+              <button type="button" class="tech-chip" data-note="Java — Object-oriented engineering and algorithmic problem solving.">Java</button>
             </div>
           </div>
 
-          <div class="skill-group reveal" data-category="tools">
-            <div class="skill-group-head">
+          <div class="stack-card spotlight-card reveal" data-cat="tools">
+            <div class="stack-card-head">
               <h3>Tools &amp; Platforms</h3>
-              <span class="mono-label">5 platforms</span>
+              <span class="mono-id">5 PLATFORMS</span>
             </div>
-            <div class="skill-pills">
-              <span class="skill-pill highlight">Linux</span>
-              <span class="skill-pill">Shell Scripting</span>
-              <span class="skill-pill">Git</span>
-              <span class="skill-pill highlight">Docker</span>
-              <span class="skill-pill">CI/CD</span>
+            <div class="chip-cloud">
+              <button type="button" class="tech-chip primary" data-note="Linux — Production runtime administration and troubleshooting.">Linux</button>
+              <button type="button" class="tech-chip" data-note="Shell Scripting — Automating high-frequency operational workflows.">Shell Scripting</button>
+              <button type="button" class="tech-chip" data-note="Git — Version control and collaborative release workflows.">Git</button>
+              <button type="button" class="tech-chip primary" data-note="Docker — Reproducible containerized pipeline environments.">Docker</button>
+              <button type="button" class="tech-chip" data-note="CI/CD — Automated testing and deployment pipelines.">CI/CD</button>
             </div>
           </div>
         </div>
@@ -571,130 +696,126 @@
     </section>
 
     <!-- Certifications & Competitive Programming -->
-    <section class="section section-alt" id="credentials">
+    <section class="section" id="credentials">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Verified Depth</span>
+        <div class="section-head reveal">
+          <span class="eyebrow">Verified Expertise</span>
           <h2 class="section-title">Certifications &amp; Competitive Programming</h2>
-          <p class="section-subtitle">
-            Cloud architecture credentials paired with algorithmic problem-solving discipline.
-          </p>
         </div>
 
-        <div class="credentials-layout">
-          <!-- Certifications -->
-          <div class="panel reveal">
-            <h3 class="panel-title">Certifications</h3>
-            <div class="cert-list">
-              <div class="cert-item featured-cert">
-                <span class="cert-badge">GCP Pro</span>
+        <div class="cred-grid">
+          <div class="cred-panel spotlight-card reveal">
+            <div class="panel-header">
+              <h3>Cloud &amp; Service Certifications</h3>
+              <span class="mono-id">4 VERIFIED</span>
+            </div>
+            <div class="cert-cards">
+              <div class="cert-row featured">
+                <span class="cert-tier">PRO</span>
                 <div>
                   <strong>Google Cloud Professional Cloud Architect</strong>
-                  <small>Google Cloud Certified · Architecture &amp; Production Design</small>
+                  <small>Enterprise GCP Architecture · Multi-Project Production Design</small>
                 </div>
               </div>
-              <div class="cert-item">
-                <span class="cert-badge">GCP</span>
+              <div class="cert-row">
+                <span class="cert-tier">ACE</span>
                 <div>
                   <strong>Associate Cloud Engineer</strong>
-                  <small>Google Cloud Certified</small>
+                  <small>Google Cloud Platform Operations</small>
                 </div>
               </div>
-              <div class="cert-item">
-                <span class="cert-badge">GCP</span>
+              <div class="cert-row">
+                <span class="cert-tier">CDL</span>
                 <div>
                   <strong>Cloud Digital Leader</strong>
-                  <small>Google Cloud Certified</small>
+                  <small>Google Cloud Foundations</small>
                 </div>
               </div>
-              <div class="cert-item">
-                <span class="cert-badge">ITSM</span>
+              <div class="cert-row">
+                <span class="cert-tier">ITIL</span>
                 <div>
                   <strong>ITIL Foundation</strong>
-                  <small>Service Management &amp; Operations</small>
+                  <small>IT Service Management &amp; SLA Operations</small>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Competitive Programming -->
-          <div class="panel reveal">
-            <h3 class="panel-title">Competitive Programming</h3>
-            <div class="cp-cards">
-              <div class="cp-card">
-                <div class="cp-top">
-                  <span class="cp-platform">LeetCode</span>
-                  <span class="cp-rank-badge">Knight</span>
+          <div class="cred-panel spotlight-card reveal">
+            <div class="panel-header">
+              <h3>Algorithmic Track Record</h3>
+              <span class="mono-id">600+ DSA</span>
+            </div>
+            <div class="cp-showcase">
+              <div class="cp-box">
+                <div class="cp-box-top">
+                  <span>LeetCode</span>
+                  <span class="tier-pill sky">Knight</span>
                 </div>
-                <div class="cp-stat">1990</div>
-                <p class="cp-meta">Contest Rating · Top 5% globally</p>
+                <div class="cp-score">1990</div>
+                <p>Contest Rating · Top 5% worldwide</p>
               </div>
-
-              <div class="cp-card">
-                <div class="cp-top">
-                  <span class="cp-platform">Codeforces</span>
-                  <span class="cp-rank-badge cf">Expert</span>
+              <div class="cp-box">
+                <div class="cp-box-top">
+                  <span>Codeforces</span>
+                  <span class="tier-pill emerald">Expert</span>
                 </div>
-                <div class="cp-stat">1894</div>
-                <p class="cp-meta">Max Rating · Algorithmic contests</p>
+                <div class="cp-score">1894</div>
+                <p>Max Rating · Competitive problem solving</p>
               </div>
             </div>
-
-            <div class="dsa-banner">
-              <strong>600+ DSA problems solved</strong>
-              <span>Strong algorithmic foundation backing scalable, fault-tolerant data engineering.</span>
+            <div class="cp-summary-strip">
+              <strong>600+ Data Structures &amp; Algorithms problems solved</strong>
+              <span>Applied daily to optimize distributed pipeline complexity, recovery logic, and SQL/Beam efficiency.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Achievements & Education -->
-    <section class="section" id="recognition">
+    <!-- Recognition & Education -->
+    <section class="section section-tinted" id="recognition">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Recognition &amp; Foundation</span>
-          <h2 class="section-title">Achievements &amp; Education</h2>
+        <div class="section-head reveal">
+          <span class="eyebrow">Impact &amp; Academic Pedigree</span>
+          <h2 class="section-title">Achievements, Recognition &amp; Education</h2>
         </div>
 
-        <div class="recognition-grid">
-          <div class="awards-grid">
-            <article class="award-card reveal">
-              <span class="award-tag">Global Recognition</span>
+        <div class="recog-layout">
+          <div class="award-bento">
+            <article class="award-tile spotlight-card reveal">
+              <span class="award-kicker">Global Selection</span>
               <h3>Champion, Young Talent Forum — Ericsson (Global)</h3>
               <p>Selected among the company’s top talented employees worldwide.</p>
             </article>
-
-            <article class="award-card reveal">
-              <span class="award-tag">CEO Award</span>
+            <article class="award-tile spotlight-card reveal">
+              <span class="award-kicker">Presented by Ericsson CEO</span>
               <h3>Key Contributor Award — Ericsson</h3>
-              <p>Presented by the Ericsson CEO for sustained high-value contribution to production data engineering.</p>
+              <p>Recognized by the Ericsson CEO for sustained high-value contribution to production data engineering.</p>
             </article>
-
-            <article class="award-card reveal">
-              <span class="award-tag">Performance Impact</span>
+            <article class="award-tile spotlight-card reveal">
+              <span class="award-kicker">Merit Compensation</span>
               <h3>Equity Recognition</h3>
               <p>Company shares, RSUs, and synthetic shares granted for performance and impact.</p>
             </article>
-
-            <article class="award-card reveal">
-              <span class="award-tag">Academic Excellence</span>
+            <article class="award-tile spotlight-card reveal">
+              <span class="award-kicker">Academic Honors</span>
               <h3>National Olympiad 1st Rank</h3>
               <p>National Olympiad 1st rank; school topper and academic distinction.</p>
             </article>
           </div>
 
-          <aside class="education-card reveal" aria-label="Education">
-            <span class="section-eyebrow">Education</span>
+          <aside class="edu-panel spotlight-card reveal" aria-label="Education">
+            <span class="eyebrow">Education</span>
             <h3>Vellore Institute of Technology</h3>
-            <p class="edu-degree">B.Tech, Computer Science Engineering</p>
-            <div class="edu-meta">
+            <p class="edu-title">B.Tech, Computer Science Engineering</p>
+            <div class="edu-stats">
               <div>
-                <small>Graduated</small>
+                <small>Graduation</small>
                 <strong>July 2023</strong>
               </div>
               <div>
-                <small>Academic GPA</small>
+                <small>Cumulative GPA</small>
                 <strong>8.35 / 10</strong>
               </div>
             </div>
@@ -704,48 +825,31 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <span class="section-eyebrow">Let’s Connect</span>
-          <h2 class="section-title">Get in Touch</h2>
-          <p class="section-subtitle">
-            Interested in discussing data engineering, GCP cloud architecture, or large-scale pipeline reliability?
-            Reach out directly via email, phone, or LinkedIn.
+    <section class="section" id="contact">
+      <div class="container contact-shell">
+        <div class="contact-left reveal">
+          <span class="eyebrow">Connect</span>
+          <h2 class="section-title">Let’s build resilient data systems.</h2>
+          <p class="section-sub">
+            Open to discussions around Data Engineering, Google Cloud Architecture, and high-reliability distributed pipelines.
           </p>
 
-          <div class="contact-cards">
-            <div class="contact-item">
+          <div class="direct-links">
+            <div class="direct-row">
               <div>
                 <small>Email</small>
                 <a href="mailto:mail.deveshsrivastava@gmail.com">mail.deveshsrivastava@gmail.com</a>
               </div>
-              <button
-                type="button"
-                class="copy-chip"
-                data-copy="mail.deveshsrivastava@gmail.com"
-                aria-label="Copy email address"
-              >
-                Copy
-              </button>
+              <button type="button" class="mini-action" data-copy="mail.deveshsrivastava@gmail.com">Copy</button>
             </div>
-
-            <div class="contact-item">
+            <div class="direct-row">
               <div>
                 <small>Phone</small>
                 <a href="tel:+917309309615">7309309615</a>
               </div>
-              <button
-                type="button"
-                class="copy-chip"
-                data-copy="7309309615"
-                aria-label="Copy phone number"
-              >
-                Copy
-              </button>
+              <button type="button" class="mini-action" data-copy="7309309615">Copy</button>
             </div>
-
-            <div class="contact-item">
+            <div class="direct-row">
               <div>
                 <small>LinkedIn</small>
                 <a
@@ -760,81 +864,77 @@
                 href="https://www.linkedin.com/in/devesh-srivastava-8617a4218"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="copy-chip"
+                class="mini-action"
               >
-                Open
+                Open ↗
               </a>
-            </div>
-
-            <div class="contact-item">
-              <div>
-                <small>Location</small>
-                <span>Noida, UP, India</span>
-              </div>
             </div>
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contact-form">
-          <h3>Quick Email Draft</h3>
-          <p class="form-note">Opens your default mail app prefilled with your message to Devesh.</p>
-
-          <label class="field">
+        <form class="contact-card spotlight-card reveal" id="contact-form">
+          <div class="form-head">
+            <h3>Compose Email Draft</h3>
+            <span class="mono-id">MAILTO</span>
+          </div>
+          <label class="input-group">
             <span>Your Name</span>
-            <input type="text" name="name" placeholder="Recruiter / Engineering Lead" required />
+            <input type="text" name="name" placeholder="Engineering Manager / Recruiter" required />
           </label>
-
-          <label class="field">
+          <label class="input-group">
             <span>Subject</span>
-            <input type="text" name="subject" placeholder="Data Engineering / GCP Architecture Opportunity" required />
+            <input type="text" name="subject" placeholder="Data Engineer / GCP Cloud Architect" required />
           </label>
-
-          <label class="field">
+          <label class="input-group">
             <span>Message</span>
-            <textarea name="message" rows="4" placeholder="Hi Devesh, I reviewed your portfolio..." required></textarea>
+            <textarea name="message" rows="4" placeholder="Hi Devesh, I saw your portfolio..." required></textarea>
           </label>
-
-          <button type="submit" class="btn btn-primary full-width">Open Email Draft</button>
+          <button type="submit" class="btn btn-glow full">Open in Email Client</button>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="current-year"></span> Devesh Srivastava · Built for Data Engineering &amp; Cloud Architecture</p>
-      <a href="#top" class="back-to-top">Back to top ↑</a>
+    <div class="container footer-row">
+      <span>© <span id="current-year"></span> Devesh Srivastava · Noida, UP</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/devesh-srivastava-8617a4218" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mail.deveshsrivastava@gmail.com">Email</a>
+        <a href="#top">Top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Command Palette Modal -->
+  <!-- Command Palette -->
   <div class="cmd-modal" id="cmd-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cmd-title">
     <div class="cmd-backdrop" id="cmd-backdrop"></div>
     <div class="cmd-dialog">
-      <div class="cmd-header">
-        <span id="cmd-title" class="mono-label">Quick Navigation</span>
+      <div class="cmd-head">
+        <span id="cmd-title" class="mono-id">COMMAND PALETTE</span>
         <button type="button" class="icon-btn" id="close-cmd-btn" aria-label="Close palette">✕</button>
       </div>
       <input
         type="search"
         id="cmd-input"
         class="cmd-input"
-        placeholder="Type to jump to a section or action..."
+        placeholder="Search section or action (e.g. projects, gcp, copy)..."
         autocomplete="off"
       />
       <ul class="cmd-list" id="cmd-list">
-        <li><button type="button" data-action="scroll:#experience">Experience — Ericsson (500+ pipelines)</button></li>
+        <li><button type="button" data-action="scroll:#impact">Overview — 500+ Pipelines &amp; Metrics</button></li>
+        <li><button type="button" data-action="scroll:#experience">Experience — Ericsson Data Engineer</button></li>
         <li><button type="button" data-action="scroll:#projects">Projects — Streaming &amp; Observability</button></li>
-        <li><button type="button" data-action="scroll:#skills">Technical Skills — GCP, Python, SQL</button></li>
-        <li><button type="button" data-action="scroll:#credentials">Certifications &amp; Competitive Programming</button></li>
-        <li><button type="button" data-action="scroll:#recognition">Achievements &amp; VIT Education</button></li>
+        <li><button type="button" data-action="scroll:#skills">Cloud Stack — GCP, Python, SQL</button></li>
+        <li><button type="button" data-action="scroll:#credentials">Certifications &amp; LeetCode / Codeforces</button></li>
+        <li><button type="button" data-action="scroll:#recognition">Awards &amp; VIT Education</button></li>
         <li><button type="button" data-action="copy:mail.deveshsrivastava@gmail.com">Copy Email (mail.deveshsrivastava@gmail.com)</button></li>
+        <li><button type="button" data-action="copy:7309309615">Copy Phone (7309309615)</button></li>
         <li><button type="button" data-action="theme">Toggle Light / Dark Theme</button></li>
       </ul>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
