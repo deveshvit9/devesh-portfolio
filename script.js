@@ -99,6 +99,27 @@
     btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy")));
   });
 
+  // Hero Dual-Portrait Switcher
+  const heroPortraitImg = document.getElementById("hero-portrait-img");
+  const heroPortraitSub = document.getElementById("hero-portrait-sub");
+  const portraitDots = document.querySelectorAll(".p-dot");
+
+  portraitDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const src = dot.getAttribute("data-src");
+      const sub = dot.getAttribute("data-sub");
+      const pos = dot.getAttribute("data-pos");
+      if (heroPortraitImg && src) {
+        heroPortraitImg.src = src;
+        heroPortraitImg.classList.toggle("is-blazer", pos === "blazer");
+      }
+      if (heroPortraitSub && sub) {
+        heroPortraitSub.textContent = sub;
+      }
+      portraitDots.forEach((d) => d.classList.toggle("is-active", d === dot));
+    });
+  });
+
   // Mailto Draft Composer
   const form = document.getElementById("contact-form");
   form?.addEventListener("submit", (e) => {

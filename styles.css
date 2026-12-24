@@ -84,7 +84,23 @@ textarea {
   top: 1rem;
 }
 
-/* 3D Canvas & Vignette */
+/* Architectural Campus Backdrop + 3D Canvas & Vignette */
+.campus-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("ericsson-bg.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0.24;
+  filter: saturate(1.1) contrast(1.06);
+}
+
+[data-theme="light"] .campus-backdrop {
+  opacity: 0.08;
+}
+
 .bg-3d {
   position: fixed;
   inset: 0;
@@ -100,9 +116,9 @@ textarea {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 75% 15%, rgba(217, 181, 108, 0.08), transparent 45%),
-    radial-gradient(circle at 18% 70%, rgba(56, 189, 248, 0.06), transparent 48%),
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 7, 11, 0.58) 100%);
+    radial-gradient(circle at 75% 15%, rgba(217, 181, 108, 0.1), transparent 48%),
+    radial-gradient(circle at 18% 70%, rgba(37, 99, 235, 0.1), transparent 50%),
+    linear-gradient(to bottom, rgba(7, 9, 16, 0.55) 0%, rgba(7, 9, 16, 0.72) 55%, rgba(7, 9, 16, 0.86) 100%);
 }
 
 [data-theme="light"] .ambient-vignette {
@@ -438,13 +454,20 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 14%;
+  transition: transform 0.35s ease;
+}
+
+.portrait-image.is-blazer {
+  object-position: 56% 78%;
+  transform: scale(1.42);
+  transform-origin: 58% 74%;
 }
 
 .portrait-gradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(8, 9, 13, 0.88) 0%, transparent 45%);
+  background: linear-gradient(to top, rgba(8, 9, 13, 0.92) 0%, transparent 48%);
 }
 
 .portrait-caption {
@@ -453,23 +476,51 @@ textarea {
   right: 1rem;
   bottom: 0.9rem;
   display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.portrait-caption > div:first-child {
+  display: flex;
   flex-direction: column;
   gap: 0.1rem;
 }
 
 .portrait-caption strong {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   color: #f3efe6;
   line-height: 1.1;
 }
 
 .portrait-caption span {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #d9b56c;
+}
+
+.portrait-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.p-dot {
+  border: 1px solid rgba(217, 181, 108, 0.45);
+  background: rgba(8, 9, 13, 0.72);
+  color: #d6d0c3;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.2rem 0.42rem;
+  cursor: pointer;
+}
+
+.p-dot.is-active {
+  background: #d9b56c;
+  color: #08090d;
+  font-weight: 700;
 }
 
 /* Impact Ledger */
@@ -574,6 +625,71 @@ textarea {
   margin: 0;
   color: var(--ivory-soft);
   font-size: 0.98rem;
+}
+
+.photo-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.duo-card {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.duo-card:hover {
+  border-color: var(--border-gold);
+}
+
+.duo-img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+}
+
+.duo-img.campus-crop {
+  object-position: center 18%;
+}
+
+.duo-img.blazer-crop {
+  object-position: 56% 78%;
+  transform: scale(1.22);
+  transform-origin: 58% 72%;
+}
+
+.duo-card figcaption {
+  position: relative;
+  z-index: 2;
+  padding: 0.95rem 1.15rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.duo-card figcaption span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.duo-card figcaption strong {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  color: var(--ivory);
+}
+
+.ericsson-glow {
+  border-color: rgba(59, 130, 246, 0.28);
+  box-shadow: inset 0 0 40px rgba(30, 64, 175, 0.12);
 }
 
 /* Experience */
@@ -860,7 +976,12 @@ textarea {
   color: var(--gold) !important;
 }
 
-/* YTF Graduation Showcase */
+/* YTF Graduation & Official Certificate Plaques */
+.ytf-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .ytf-showcase {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -870,6 +991,105 @@ textarea {
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-gold);
   padding: 1.4rem;
+}
+
+.ytf-hero-panel {
+  background: linear-gradient(135deg, rgba(10, 20, 56, 0.92), rgba(16, 17, 23, 0.94));
+}
+
+[data-theme="light"] .ytf-hero-panel {
+  background: var(--surface);
+}
+
+.cert-plaque-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.cert-plaque {
+  padding: 1.6rem;
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-plaque.sapphire {
+  background: linear-gradient(155deg, rgba(8, 17, 74, 0.94), rgba(10, 12, 24, 0.96));
+}
+
+.cert-plaque.azure {
+  background: linear-gradient(155deg, rgba(5, 86, 152, 0.88), rgba(10, 14, 28, 0.96));
+}
+
+[data-theme="light"] .cert-plaque.sapphire,
+[data-theme="light"] .cert-plaque.azure {
+  background: var(--surface);
+}
+
+.plaque-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plaque-org {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ivory-soft);
+}
+
+.plaque-seal {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.cert-plaque h4 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.plaque-quote {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ivory-soft);
+  font-style: italic;
+}
+
+.plaque-footer {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.plaque-footer small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.plaque-footer strong {
+  font-size: 0.86rem;
+  color: var(--gold);
 }
 
 .ytf-media {
@@ -1224,7 +1444,9 @@ textarea {
 
   .honors-grid,
   .honors-grid.honors-2,
-  .academics-grid {
+  .academics-grid,
+  .cert-plaque-grid,
+  .photo-duo {
     grid-template-columns: 1fr;
   }
 }
