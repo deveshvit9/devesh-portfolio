@@ -176,7 +176,7 @@ textarea {
 .topnav {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.15rem;
 }
 
 .nav-item {
@@ -860,16 +860,105 @@ textarea {
   color: var(--gold) !important;
 }
 
-/* Recognition & Education */
-.recognition-wrap {
+/* YTF Graduation Showcase */
+.ytf-showcase {
   display: grid;
-  gap: 2rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.75rem;
+  align-items: center;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-gold);
+  padding: 1.4rem;
+}
+
+.ytf-media {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.ytf-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ytf-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0.35rem 0 0.75rem;
+  line-height: 1.15;
+}
+
+.ytf-body p {
+  margin: 0 0 1.15rem;
+  color: var(--ivory-soft);
+  font-size: 0.95rem;
+}
+
+.ytf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ytf-badges span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+/* Recognition & Education */
+.recognition-wrap,
+.education-wrap {
+  display: grid;
+  gap: 1.5rem;
 }
 
 .honors-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.2rem;
+}
+
+.honors-grid.honors-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.academics-strip {
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+}
+
+.academics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.acad-cell strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+  color: var(--ivory);
+}
+
+.acad-cell span {
+  font-size: 0.88rem;
+  color: var(--stone);
 }
 
 .honor-item {
@@ -1115,7 +1204,8 @@ textarea {
   .hero-split,
   .section-grid-2,
   .cred-split,
-  .contact-layout {
+  .contact-layout,
+  .ytf-showcase {
     grid-template-columns: 1fr;
     gap: 1.85rem;
   }
@@ -1132,7 +1222,9 @@ textarea {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .honors-grid {
+  .honors-grid,
+  .honors-grid.honors-2,
+  .academics-grid {
     grid-template-columns: 1fr;
   }
 }
