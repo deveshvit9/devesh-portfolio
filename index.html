@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Devesh Srivastava — GCP Cloud Architect &amp; Data Engineer</title>
+  <title>Devesh Srivastava — GCP Professional Data Engineer &amp; Cloud Architect</title>
   <meta
     name="description"
-    content="Portfolio of Devesh Srivastava — Google Cloud Professional Cloud Architect & Data Engineer at Ericsson, operating 500+ production data pipelines for global telecom carriers."
+    content="Portfolio of Devesh Srivastava — Google Cloud Certified Professional Data Engineer & Cloud Architect at Ericsson, operating 500+ production data pipelines for global telecom carriers."
   />
-  <meta property="og:title" content="Devesh Srivastava — GCP Cloud Architect &amp; Data Engineer" />
+  <meta property="og:title" content="Devesh Srivastava — GCP Professional Data Engineer &amp; Cloud Architect" />
   <meta
     property="og:description"
     content="3+ years building and operating 500+ production GCP data pipelines at Ericsson. LeetCode Knight (1990) · Codeforces Expert (1894)."
@@ -17,7 +17,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23d9b56c' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3efe6' font-family='Georgia, serif' font-size='26' font-style='italic'%3EDS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23d9b56c' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3efe6' font-family='Georgia, serif' font-size='26' font-style='italic'%3EDS%3C/text%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,6 +29,10 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Interactive 3D Background Canvas -->
+  <canvas id="bg-3d" class="bg-3d" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
   <div class="progress-line" id="progress-line" aria-hidden="true"></div>
 
   <!-- Minimal Editorial Top Bar -->
@@ -86,42 +90,71 @@
   </header>
 
   <main id="main-content">
-    <!-- Bold Personal Brand Hero -->
+    <!-- Hero Section with Cover Banner & Personal Portrait -->
     <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="hero-meta-row reveal">
-          <span class="kicker">Google Cloud Professional Cloud Architect · Data Engineer</span>
-          <span class="location-tag">Noida, UP · Ericsson Global Services</span>
-        </div>
+        <!-- Cover Banner Showcase -->
+        <figure class="cover-showcase tilt-3d reveal">
+          <img
+            src="cover.jpg"
+            alt="Devesh Srivastava — Ericsson YTF Best Performer, Google Cloud Certified Professional Cloud Architect & Data Engineer"
+            class="cover-image"
+          />
+          <div class="cover-sheen" aria-hidden="true"></div>
+        </figure>
 
-        <h1 class="hero-name reveal">
-          Devesh <em>Srivastava</em>
-        </h1>
+        <div class="hero-split">
+          <div class="hero-copy">
+            <div class="hero-meta-row reveal">
+              <span class="kicker">GCP Certified Professional Data Engineer &amp; Cloud Architect</span>
+              <span class="location-tag">Noida, UP · Ericsson Global Services</span>
+            </div>
 
-        <p class="hero-statement reveal">
-          Architecting resilient, large-scale data infrastructure on Google Cloud — operating
-          <strong>500+ production pipelines</strong> serving global telecom carriers, backed by
-          competitive algorithmic discipline.
-        </p>
+            <h1 class="hero-name reveal">
+              Devesh <em>Srivastava</em>
+            </h1>
 
-        <div class="hero-cta reveal">
-          <a href="#experience" class="btn-editorial btn-gold">Explore Career &amp; Systems</a>
-          <a href="#contact" class="btn-editorial btn-hairline">Get in Touch</a>
-          <button type="button" class="btn-text-link" data-copy="mail.deveshsrivastava@gmail.com">
-            Copy Email
-          </button>
-          <a
-            href="https://www.linkedin.com/in/devesh-srivastava-8617a4218"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-text-link"
-          >
-            LinkedIn ↗
-          </a>
-          <button type="button" class="btn-text-link" onclick="window.print()">
-            Print / PDF
-          </button>
+            <p class="hero-statement reveal">
+              Architecting reliable, automated, large-scale data systems on Google Cloud — with
+              <strong>3+ years</strong> at Ericsson building and operating <strong>500+ production data pipelines</strong>
+              serving global telecom carriers, backed by competitive algorithmic rigor.
+            </p>
+
+            <div class="hero-cta reveal">
+              <a href="#experience" class="btn-editorial btn-gold">Explore Career &amp; Systems</a>
+              <a href="#contact" class="btn-editorial btn-hairline">Get in Touch</a>
+              <button type="button" class="btn-text-link" data-copy="mail.deveshsrivastava@gmail.com">
+                Copy Email
+              </button>
+              <a
+                href="https://www.linkedin.com/in/devesh-srivastava-8617a4218"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-text-link"
+              >
+                LinkedIn ↗
+              </a>
+              <button type="button" class="btn-text-link" onclick="window.print()">
+                Print / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Personal Portrait Frame -->
+          <figure class="portrait-frame tilt-3d reveal">
+            <div class="portrait-inner">
+              <img
+                src="profile.jpg"
+                alt="Portrait of Devesh Srivastava at Ericsson campus"
+                class="portrait-image"
+              />
+              <div class="portrait-gradient" aria-hidden="true"></div>
+              <figcaption class="portrait-caption">
+                <strong>Devesh Srivastava</strong>
+                <span>Data Engineer · GCP Architect</span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
 
         <!-- Executive Impact Strip -->
@@ -165,14 +198,17 @@
           </blockquote>
           <div class="profile-columns">
             <p>
-              I am a <strong>Google Cloud Professional Cloud Architect</strong> and Data Engineer at
-              <strong>Ericsson India Global Services</strong> with over three years of experience designing, operating,
-              and recovering mission-critical data pipelines across multiple GCP projects.
+              I am a <strong>Google Cloud Certified Professional Data Engineer</strong> and
+              <strong>Professional Cloud Architect</strong> with <strong>3+ years</strong> building and operating
+              production data infrastructure at <strong>Ericsson India Global Services</strong>, where I have
+              architected and managed <strong>500+ data pipelines</strong> serving global telecom carriers.
             </p>
             <p>
-              Recognized globally within Ericsson—including the <strong>Key Contributor Award</strong> presented by the
-              Ericsson CEO and selection as <strong>Champion, Young Talent Forum (Global)</strong>—I pair cloud
-              architecture with a strong algorithmic foundation from competitive programming.
+              Backed by a strong algorithmic foundation (<strong>LeetCode Knight</strong>,
+              <strong>Codeforces Expert</strong>) and recognized globally within Ericsson—including the
+              <strong>Best Contributor Award</strong> presented by the Ericsson CEO and selection as
+              <strong>Champion, Young Talent Forum (Global)</strong>—I focus on high-impact, fault-tolerant data
+              engineering.
             </p>
           </div>
         </div>
@@ -265,20 +301,20 @@
       <div class="container section-grid-2">
         <div class="section-index reveal">
           <span class="index-num">03</span>
-          <h2 class="index-title">Selected Builds</h2>
+          <h2 class="index-title">Projects</h2>
           <p class="index-note">Streaming · Observability · IaC</p>
         </div>
 
         <div class="projects-stack">
-          <article class="case-study reveal">
+          <article class="case-study tilt-3d reveal">
             <div class="case-top">
-              <span class="case-number">Case 01</span>
+              <span class="case-number">Project 01</span>
               <span class="case-status">In Progress</span>
             </div>
             <h3>Real-Time Streaming Data Pipeline</h3>
             <p class="case-lead">
-              End-to-end streaming data platform ingesting high-volume event data through <strong>Pub/Sub</strong>,
-              processing in real time with <strong>Dataflow / Apache Beam</strong>, and landing curated tables in
+              Building an end-to-end streaming pipeline ingesting high-volume event data through <strong>Pub/Sub</strong>,
+              processing in real time with <strong>Dataflow / Apache Beam</strong>, and landing curated data in
               <strong>BigQuery</strong>.
             </p>
 
@@ -289,12 +325,12 @@
               <i>→</i>
               <span>BigQuery</span>
               <i>·</i>
-              <span>Cloud Composer + Terraform</span>
+              <span>Cloud Composer (Airflow) + Terraform</span>
             </div>
 
             <ul class="editorial-list compact">
               <li>
-                Orchestrated with <strong>Cloud Composer (Airflow)</strong> and provisioned as infrastructure as code
+                Orchestrating with <strong>Cloud Composer (Airflow)</strong> and provisioning infrastructure as code
                 via <strong>Terraform</strong>.
               </li>
               <li>Targeting sub-second processing latency at high event throughput.</li>
@@ -310,16 +346,16 @@
             </div>
           </article>
 
-          <article class="case-study reveal">
+          <article class="case-study tilt-3d reveal">
             <div class="case-top">
-              <span class="case-number">Case 02</span>
+              <span class="case-number">Project 02</span>
               <span class="case-status">In Progress</span>
             </div>
             <h3>Data Quality &amp; Pipeline Observability Framework</h3>
             <p class="case-lead">
-              Validation and self-healing observability framework verifying <strong>schema drift</strong>,
-              <strong>null anomalies</strong>, and <strong>freshness</strong> across pipelines—auto-triggering
-              recovery workflows on failure.
+              Developing a framework to validate data quality (<strong>schema drift</strong>,
+              <strong>null anomalies</strong>, <strong>freshness</strong>) across pipelines and auto-trigger recovery
+              on failure.
             </p>
 
             <div class="flow-strip" aria-label="Observability framework flow">
@@ -334,10 +370,10 @@
 
             <ul class="editorial-list compact">
               <li>
-                Surfaces pipeline health metrics and alerting through <strong>Cloud Monitoring</strong>.
+                Surfacing pipeline health metrics through <strong>Cloud Monitoring</strong> with alerting.
               </li>
               <li>
-                Generalizes production recovery patterns into a reusable observability layer.
+                Generalizing production recovery patterns into a reusable observability layer.
               </li>
             </ul>
 
@@ -359,22 +395,22 @@
         <div class="section-index reveal">
           <span class="index-num">04</span>
           <h2 class="index-title">Expertise &amp; Credentials</h2>
-          <p class="index-note">Stack · Certifications · CP</p>
+          <p class="index-note">Skills · Certifications · CP</p>
         </div>
 
         <div class="expertise-wrap">
-          <!-- Skills Table -->
+          <!-- Technical Skills Table -->
           <div class="spec-table reveal">
+            <div class="spec-row">
+              <span class="spec-key">Languages</span>
+              <div class="spec-val">Python · SQL · Java</div>
+            </div>
             <div class="spec-row">
               <span class="spec-key">Cloud (GCP)</span>
               <div class="spec-val">
                 BigQuery · Dataflow · Pub/Sub · Cloud Composer (Airflow) · Cloud Functions · Compute Engine · GKE ·
                 Cloud SQL · Cloud Storage
               </div>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">Languages</span>
-              <div class="spec-val">Python · SQL · Java</div>
             </div>
             <div class="spec-row">
               <span class="spec-key">Tools &amp; Platforms</span>
@@ -388,8 +424,12 @@
               <h4>Certifications</h4>
               <ul class="cred-list">
                 <li class="cred-highlight">
-                  <strong>Google Cloud Professional Cloud Architect</strong>
-                  <span>Primary Cloud Architecture Credential</span>
+                  <strong>Google Cloud Certified Professional Data Engineer</strong>
+                  <span>Production Data Systems &amp; Pipeline Design</span>
+                </li>
+                <li class="cred-highlight">
+                  <strong>Google Cloud Certified Professional Cloud Architect</strong>
+                  <span>Enterprise Cloud Architecture &amp; Multi-Project Design</span>
                 </li>
                 <li>
                   <strong>Associate Cloud Engineer</strong>
@@ -412,7 +452,7 @@
                 <div class="cp-row">
                   <div>
                     <strong>LeetCode Knight</strong>
-                    <span>Top 5% globally</span>
+                    <span>Rating 1990 · Top 5%</span>
                   </div>
                   <span class="cp-val">1990</span>
                 </div>
@@ -425,7 +465,7 @@
                 </div>
                 <div class="cp-row">
                   <div>
-                    <strong>DSA Problem Solving</strong>
+                    <strong>DSA Problems Solved</strong>
                     <span>Algorithms &amp; Data Structures</span>
                   </div>
                   <span class="cp-val">600+</span>
@@ -437,7 +477,7 @@
       </div>
     </section>
 
-    <!-- 05. Recognition & Education -->
+    <!-- 05. Achievements, Recognition & Education -->
     <section class="editorial-section" id="recognition">
       <div class="container section-grid-2">
         <div class="section-index reveal">
@@ -446,28 +486,22 @@
         </div>
 
         <div class="recognition-wrap">
-          <div class="honors-grid">
-            <article class="honor-item reveal">
+          <div class="honors-grid honors-3">
+            <article class="honor-item tilt-3d reveal">
               <span class="honor-roman">I.</span>
               <h3>Champion, Young Talent Forum — Ericsson (Global)</h3>
               <p>Selected among the company’s top talented employees worldwide.</p>
             </article>
 
-            <article class="honor-item reveal">
+            <article class="honor-item tilt-3d reveal">
               <span class="honor-roman">II.</span>
-              <h3>Key Contributor Award — Ericsson</h3>
+              <h3>Best Contributor Award — Ericsson</h3>
               <p>Presented by the Ericsson CEO for sustained high-value contribution to production data engineering.</p>
             </article>
 
-            <article class="honor-item reveal">
+            <article class="honor-item tilt-3d reveal">
               <span class="honor-roman">III.</span>
-              <h3>Equity Recognition</h3>
-              <p>Company shares, RSUs, and synthetic shares granted for performance and impact.</p>
-            </article>
-
-            <article class="honor-item reveal">
-              <span class="honor-roman">IV.</span>
-              <h3>Academic Distinction</h3>
+              <h3>Academics</h3>
               <p>National Olympiad 1st rank; school topper and academic distinction.</p>
             </article>
           </div>
@@ -503,7 +537,7 @@
 
         <div class="contact-layout reveal">
           <div class="contact-details">
-            <h3 class="contact-heading">Available for Cloud Architecture &amp; Data Engineering conversations.</h3>
+            <h3 class="contact-heading">Connect for Cloud Architecture &amp; Data Engineering opportunities.</h3>
             <div class="contact-table">
               <div class="contact-line">
                 <span>Email</span>
@@ -560,7 +594,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© <span id="current-year"></span> Devesh Srivastava</span>
+      <span>© <span id="current-year"></span> Devesh Srivastava · Noida, UP</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
